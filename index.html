@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tư vấn giống heo - Nguyễn Khả Ái</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+    body {
+      font-family: 'Inter', sans-serif;
+      scroll-behavior: smooth;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+    }
+    .gradient-bg {
+      background: radial-gradient(circle at top right, #ecfdf5, #fefce8);
+    }
+    .breed-card:hover {
+      transform: translateY(-4px);
+      transition: all 0.3s ease;
+    }
+  </style>
+</head>
+<body class="bg-emerald-50 text-slate-900 min-h-screen">
+
+  <!-- Header Section -->
+  <header class="relative overflow-hidden bg-emerald-900 text-white py-12 px-4">
+    <div class="absolute inset-0 opacity-10">
+      <svg class="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <path d="M0 100 C 20 0 50 0 100 100 Z" fill="currentColor"></path>
+      </svg>
+    </div>
+    
+    <div class="max-w-5xl mx-auto relative z-10">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div>
+          <div class="flex items-center gap-2 mb-2 text-emerald-300 font-bold uppercase tracking-wider text-sm">
+            <i data-lucide="sprout" class="w-5 h-5"></i>
+            Nguyễn Khả Ái - Chuyên gia chăn nuôi
+          </div>
+          <h1 class="text-3xl md:text-5xl font-extrabold leading-tight">
+            Tư Vấn Giống Heo <br><span class="text-amber-400">Phù Hợp Nhất</span>
+          </h1>
+          <p class="mt-4 text-emerald-100 text-lg max-w-xl">
+            Hệ thống thông minh giúp bà con chọn đúng giống heo dựa trên điều kiện thực tế của gia đình.
+          </p>
+        </div>
+        <div class="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/20 text-sm md:text-base">
+          <div class="flex items-center gap-3 mb-3">
+            <i data-lucide="mail" class="w-5 h-5 text-amber-400"></i>
+            <span>Aim0325001@gstudent.ctu.edu.vn</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <i data-lucide="map-pin" class="w-5 h-5 text-amber-400"></i>
+            <span>Đại học Cần Thơ, Khu II, Đường 3/2</span>
+          </div>
+        </div>
+      </div>
+      
+      <button id="btnStart" class="mt-10 group bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold py-4 px-8 rounded-full shadow-xl shadow-amber-900/20 transition-all flex items-center gap-2 text-lg">
+        BẮT ĐẦU TƯ VẤN NGAY
+        <i data-lucide="chevron-right" class="w-6 h-6 group-hover:translate-x-1 transition-transform"></i>
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-12">
+    <!-- Form Steps Container -->
+    <form id="consultancyForm" class="space-y-12">
+      
+      <!-- Section 1: General & Environment -->
+      <section class="space-y-6">
+        <div class="flex items-center gap-3 border-l-4 border-emerald-500 pl-4">
+          <i data-lucide="thermometer-sun" class="w-8 h-8 text-emerald-600"></i>
+          <h2 class="text-2xl font-bold text-slate-800">Môi trường & Khu vực</h2>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="glass-card p-5 rounded-2xl shadow-sm">
+            <label class="block text-sm font-semibold text-slate-500 mb-2 uppercase tracking-wide">Khu vực</label>
+            <div class="flex items-center gap-2 border-b-2 border-emerald-100 focus-within:border-emerald-500 transition-colors py-1">
+              <i data-lucide="map" class="w-5 h-5 text-slate-400"></i>
+              <select id="khuVuc" class="w-full bg-transparent py-2 focus:outline-none font-medium">
+                <option value="nam">Miền Nam</option>
+                <option value="dbscl" selected>ĐBSCL</option>
+                <option value="bac">Miền Bắc</option>
+                <option value="trung">Miền Trung</option>
+                <option value="taynguyen">Tây Nguyên</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="glass-card p-5 rounded-2xl shadow-sm">
+            <label class="block text-sm font-semibold text-slate-500 mb-2 uppercase tracking-wide">Nhiệt độ (°C)</label>
+            <div class="flex items-center gap-2 border-b-2 border-emerald-100 focus-within:border-emerald-500 transition-colors py-1">
+              <i data-lucide="sun" class="w-5 h-5 text-slate-400"></i>
+              <input type="number" id="nhietDo" placeholder="30" class="w-full bg-transparent py-2 focus:outline-none font-medium" />
+            </div>
+          </div>
+
+          <div class="glass-card p-5 rounded-2xl shadow-sm">
+            <label class="block text-sm font-semibold text-slate-500 mb-2 uppercase tracking-wide">Dịch bệnh khu vực</label>
+            <div class="flex items-center gap-2 border-b-2 border-emerald-100 focus-within:border-emerald-500 transition-colors py-1">
+              <i data-lucide="shield-alert" class="w-5 h-5 text-slate-400"></i>
+              <select id="dichBenh" class="w-full bg-transparent py-2 focus:outline-none font-medium">
+                <option value="thap">Thấp (Ổn định)</option>
+                <option value="trungbinh">Trung bình</option>
+                <option value="cao">Cao (Rủi ro)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Management & Capacity -->
+      <section class="space-y-6">
+        <div class="flex items-center gap-3 border-l-4 border-amber-500 pl-4">
+          <i data-lucide="briefcase" class="w-8 h-8 text-amber-600"></i>
+          <h2 class="text-2xl font-bold text-slate-800">Khả năng & Mục tiêu</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="glass-card p-5 rounded-2xl shadow-sm">
+            <label class="block text-sm font-semibold text-slate-500 mb-2 uppercase tracking-wide">Vốn đầu tư</label>
+            <select id="vonDauTu" class="w-full bg-emerald-50 rounded-lg p-2 mt-1 focus:outline-none font-medium text-sm">
+              <option value="thap">Dưới 50 Triệu</option>
+              <option value="trungbinh">50 - 150 Triệu</option>
+              <option value="kha">150 - 300 Triệu</option>
+              <option value="cao">Trên 300 Triệu</option>
+            </select>
+          </div>
+
+          <div class="glass-card p-5 rounded-2xl shadow-sm">
+            <label class="block text-sm font-semibold text-slate-500 mb-2 uppercase tracking-wide">Kinh nghiệm</label>
+            <select id="kinhNghiem" class="w-full bg-emerald-50 rounded-lg p-2 mt-1 focus:outline-none font-medium text-sm">
+              <option value="moi">Người mới bắt đầu</option>
+              <option value="duoi1">Dưới 1 năm</option>
+              <option value="1den3">1 - 3 năm kinh nghiệm</option>
+              <option value="tren3">Trên 3 năm</option>
+            </select>
+          </div>
+
+          <div class="glass-card p-5 rounded-2xl shadow-sm">
+            <label class="block text-sm font-semibold text-slate-500 mb-2 uppercase tracking-wide">Quy mô (con)</label>
+            <input type="number" id="quyMo" placeholder="10" class="w-full bg-emerald-50 rounded-lg p-2 mt-1 focus:outline-none font-medium text-sm" />
+          </div>
+
+          <div class="glass-card p-5 rounded-2xl shadow-sm">
+            <label class="block text-sm font-semibold text-slate-500 mb-2 uppercase tracking-wide">T.gian chăm sóc</label>
+            <select id="thoiGianChamSoc" class="w-full bg-emerald-50 rounded-lg p-2 mt-1 focus:outline-none font-medium text-sm">
+              <option value="it">Dưới 1h/ngày</option>
+              <option value="vua">1 - 3h/ngày</option>
+              <option value="nhieu">Trên 3h/ngày</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Purpose selection (visual cards) -->
+        <div class="mt-8">
+          <label class="block text-sm font-bold text-slate-600 mb-4 uppercase text-center">Mục đích nuôi chính</label>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <label class="relative cursor-pointer group">
+              <input type="radio" name="mucDich" value="heo_thit" class="peer hidden" checked>
+              <div class="p-4 bg-white border-2 border-slate-100 rounded-2xl transition-all peer-checked:border-emerald-500 peer-checked:bg-emerald-50 group-hover:border-emerald-200">
+                <div class="flex flex-col items-center text-center gap-2">
+                  <i data-lucide="beef" class="w-10 h-10 text-emerald-600"></i>
+                  <span class="font-bold">Heo Thịt</span>
+                  <p class="text-xs text-slate-500">Bán heo thịt thương phẩm</p>
+                </div>
+              </div>
+            </label>
+            <label class="relative cursor-pointer group">
+              <input type="radio" name="mucDich" value="heo_nai" class="peer hidden">
+              <div class="p-4 bg-white border-2 border-slate-100 rounded-2xl transition-all peer-checked:border-amber-500 peer-checked:bg-amber-50 group-hover:border-amber-200">
+                <div class="flex flex-col items-center text-center gap-2">
+                  <i data-lucide="heart" class="w-10 h-10 text-amber-600"></i>
+                  <span class="font-bold">Heo Nái</span>
+                  <p class="text-xs text-slate-500">Sản xuất heo con</p>
+                </div>
+              </div>
+            </label>
+            <label class="relative cursor-pointer group">
+              <input type="radio" name="mucDich" value="heo_giong" class="peer hidden">
+              <div class="p-4 bg-white border-2 border-slate-100 rounded-2xl transition-all peer-checked:border-blue-500 peer-checked:bg-blue-50 group-hover:border-blue-200">
+                <div class="flex flex-col items-center text-center gap-2">
+                  <i data-lucide="medal" class="w-10 h-10 text-blue-600"></i>
+                  <span class="font-bold">Heo Giống</span>
+                  <p class="text-xs text-slate-500">Cung cấp con giống chuẩn</p>
+                </div>
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Facility -->
+      <section class="space-y-6">
+        <div class="flex items-center gap-3 border-l-4 border-indigo-500 pl-4">
+          <i data-lucide="warehouse" class="w-8 h-8 text-indigo-600"></i>
+          <h2 class="text-2xl font-bold text-slate-800">Chuồng trại & Thức ăn</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div class="space-y-4">
+            <div class="flex items-center gap-2 mb-2">
+              <i data-lucide="layout" class="w-5 h-5 text-indigo-500"></i>
+              <span class="font-semibold">Hình thức chuồng</span>
+            </div>
+            <select id="chuongTrai" class="w-full glass-card p-4 rounded-xl focus:outline-none border-2 border-transparent focus:border-indigo-400">
+              <option value="tam_ba">Tạm bợ (Lợp tôn/lá)</option>
+              <option value="hong_ho">Chuồng hở (Thoáng)</option>
+              <option value="ban_kin">Chuồng bán kín</option>
+              <option value="kin">Chuồng kín (Công nghiệp)</option>
+            </select>
+          </div>
+
+          <div class="space-y-4">
+            <div class="flex items-center gap-2 mb-2">
+              <i data-lucide="fan" class="w-5 h-5 text-indigo-500"></i>
+              <span class="font-semibold">Làm mát chuồng</span>
+            </div>
+            <select id="lamMat" class="w-full glass-card p-4 rounded-xl focus:outline-none border-2 border-transparent focus:border-indigo-400">
+              <option value="khong">Rất hạn chế / Không có</option>
+              <option value="trungbinh">Quạt điện thông thường</option>
+              <option value="tot">Hệ thống làm mát chuyên nghiệp</option>
+            </select>
+          </div>
+
+          <div class="space-y-4">
+            <div class="flex items-center gap-2 mb-2">
+              <i data-lucide="utensils" class="w-5 h-5 text-indigo-500"></i>
+              <span class="font-semibold">Nguồn thức ăn chính</span>
+            </div>
+            <select id="thucAn" class="w-full glass-card p-4 rounded-xl focus:outline-none border-2 border-transparent focus:border-indigo-400">
+              <option value="cam_cong_nghiep">Cám công nghiệp 100%</option>
+              <option value="tu_phoi_tron">Tự phối trộn (Cám gạo, bắp...)</option>
+              <option value="phu_pham">Phụ phẩm nông nghiệp / Thức ăn thừa</option>
+              <option value="ket_hop">Kết hợp đa dạng</option>
+            </select>
+          </div>
+
+          <div class="space-y-4">
+            <div class="flex items-center gap-2 mb-2">
+              <i data-lucide="droplets" class="w-5 h-5 text-indigo-500"></i>
+              <span class="font-semibold">Nguồn nước</span>
+            </div>
+            <select id="nuoc" class="w-full glass-card p-4 rounded-xl focus:outline-none border-2 border-transparent focus:border-indigo-400">
+              <option value="nuoc_may">Nước máy sạch</option>
+              <option value="gieng_khoan">Giếng khoan / Giếng đào</option>
+              <option value="song_kenh">Sông, kênh, rạch</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Output & Time -->
+      <section class="space-y-6">
+        <div class="flex items-center gap-3 border-l-4 border-rose-500 pl-4">
+          <i data-lucide="trending-up" class="w-8 h-8 text-rose-600"></i>
+          <h2 class="text-2xl font-bold text-slate-800">Đầu ra & Thời gian</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="glass-card p-5 rounded-2xl shadow-sm">
+            <label class="block text-sm font-semibold text-slate-500 mb-2 uppercase tracking-wide">Hình thức bán</label>
+            <select id="dauRa" class="w-full bg-transparent py-2 focus:outline-none font-medium text-slate-700">
+              <option value="thuong_lai">Bán cho Thương lái</option>
+              <option value="lo_mo">Bán trực tiếp Lò mổ</option>
+              <option value="hop_dong">Nuôi Gia công / Hợp đồng</option>
+              <option value="ban_le">Tự bán lẻ địa phương</option>
+            </select>
+          </div>
+          <div class="glass-card p-5 rounded-2xl shadow-sm">
+            <label class="block text-sm font-semibold text-slate-500 mb-2 uppercase tracking-wide">Thời gian xuất bán</label>
+            <select id="thoiGianXuatBan" class="w-full bg-transparent py-2 focus:outline-none font-medium text-slate-700">
+              <option value="nhanh">Dưới 5 tháng (Nhanh)</option>
+              <option value="trungbinh" selected>6 - 8 tháng</option>
+              <option value="lau">Trên 8 tháng</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Submit Button -->
+      <div class="flex flex-col items-center pt-8">
+        <button type="submit" class="w-full md:w-auto bg-emerald-700 hover:bg-emerald-600 text-white font-black text-xl py-6 px-16 rounded-2xl shadow-2xl shadow-emerald-200 transition-all flex items-center justify-center gap-4 active:scale-95">
+          <i data-lucide="search" class="w-8 h-8"></i>
+          NHẬN KẾT QUẢ TƯ VẤN
+        </button>
+        <p class="mt-4 text-slate-400 text-sm italic">Quá trình tính toán mất chưa đến 1 giây</p>
+      </div>
+    </form>
+
+    <!-- Result Section (Hidden by default) -->
+    <section id="resultSection" class="mt-20 space-y-12 hidden">
+      <div class="text-center space-y-4">
+        <div class="inline-block px-4 py-1 bg-amber-100 text-amber-700 rounded-full text-sm font-bold tracking-widest uppercase">
+          Khám phá kết quả
+        </div>
+        <h2 class="text-3xl md:text-4xl font-black text-slate-900">Giống Heo Đề Xuất Cho Bạn</h2>
+        <p class="text-slate-500 max-w-2xl mx-auto">Dựa trên các chỉ số bạn cung cấp, đây là 3 lựa chọn mang lại hiệu quả kinh tế cao nhất.</p>
+      </div>
+
+      <!-- Result Cards Container -->
+      <div id="breedResults" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Summary Advisory -->
+      <div id="summaryCard" class="bg-slate-900 text-white rounded-[2.5rem] p-8 md:p-12 shadow-2xl relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-emerald-500/20 blur-3xl rounded-full translate-x-10 -translate-y-10"></div>
+        <div class="relative z-10 flex flex-col md:flex-row items-center gap-8">
+          <div class="bg-amber-400 p-6 rounded-3xl shrink-0">
+            <i data-lucide="award" class="w-16 h-16 text-emerald-950"></i>
+          </div>
+          <div class="space-y-4">
+            <h3 class="text-2xl md:text-3xl font-bold">Lời khuyên từ chuyên gia Nguyễn Khả Ái</h3>
+            <p id="summaryText" class="text-slate-300 text-lg leading-relaxed italic">
+              Vui lòng nhập đầy đủ thông tin để nhận được lời khuyên chính xác nhất.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-emerald-950 text-emerald-200 py-12 px-4 mt-20 border-t border-emerald-900/50">
+    <div class="max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+      <div class="text-center md:text-left">
+        <div class="text-xl font-black text-white mb-2">NGUYỄN KHẢ ÁI</div>
+        <p class="text-sm opacity-60">Hệ thống tư vấn thông minh dành cho nông dân Việt.</p>
+      </div>
+      <div class="flex gap-4">
+        <div class="bg-emerald-900/50 p-3 rounded-full"><i data-lucide="facebook" class="w-5 h-5"></i></div>
+        <div class="bg-emerald-900/50 p-3 rounded-full"><i data-lucide="phone" class="w-5 h-5"></i></div>
+        <div class="bg-emerald-900/50 p-3 rounded-full"><i data-lucide="message-square" class="w-5 h-5"></i></div>
+      </div>
+    </div>
+    <div class="text-center mt-12 pt-8 border-t border-emerald-900 text-xs opacity-40">
+      &copy; 2024 Nguyễn Khả Ái. Bản quyền được bảo lưu.
+    </div>
+  </footer>
+
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // Data - Database of pig breeds
+    const breeds = [
+      {
+        id: 'mong_cai',
+        name: 'Heo Móng Cái',
+        image: 'https://images.unsplash.com/photo-1544225071-cc442825a5b6?q=80&w=400&h=300&auto=format&fit=crop',
+        desc: 'Giống nội địa, mắn đẻ, chịu khổ giỏi.',
+        pros: ['Kháng bệnh cao', 'Ăn được thức ăn thô', 'Chi phí giống rẻ'],
+        cons: ['Mỡ nhiều', 'Tăng trọng chậm'],
+        facility: 'Chuồng hở, thoáng mát, đơn giản.',
+        stats: { hot: 8, cold: 7, growth: 4, easy: 9, cheap: 9, scales: ['nho'], goals: ['heo_thit', 'heo_nai'] }
+      },
+      {
+        id: 'ba_xuyen',
+        name: 'Heo Ba Xuyên',
+        image: 'https://images.unsplash.com/photo-1516467508483-a7212febe31a?q=80&w=400&h=300&auto=format&fit=crop',
+        desc: 'Đặc sản miền Tây, chịu nóng cực tốt.',
+        pros: ['Thích nghi vùng nóng', 'Thịt thơm ngon', 'Dễ nuôi'],
+        cons: ['Phát triển trung bình', 'Thương lái kén'],
+        facility: 'Chuồng hở nền bê tông, thoáng.',
+        stats: { hot: 10, cold: 4, growth: 5, easy: 8, cheap: 8, scales: ['nho', 'vua'], goals: ['heo_thit'] }
+      },
+      {
+        id: 'duroc',
+        name: 'Heo Duroc',
+        image: 'https://images.unsplash.com/photo-1596733430284-f7437764b1a9?q=80&w=400&h=300&auto=format&fit=crop',
+        desc: 'Heo "Bò" - Tăng trọng thần tốc, nạc cao.',
+        pros: ['Lớn cực nhanh', 'Tỷ lệ nạc cao', 'Chất lượng thịt ổn'],
+        cons: ['Kén ăn', 'Chịu nóng kém'],
+        facility: 'Chuồng kín hoặc bán kín, có quạt.',
+        stats: { hot: 4, cold: 8, growth: 10, easy: 5, cheap: 4, scales: ['vua', 'lon'], goals: ['heo_thit', 'heo_giong'] }
+      },
+      {
+        id: 'landrace',
+        name: 'Heo Landrace',
+        image: 'https://images.unsplash.com/photo-1604848698030-c434ba0853fd?q=80&w=400&h=300&auto=format&fit=crop',
+        desc: 'Nữ hoàng nái, đẻ sai, nuôi con giỏi.',
+        pros: ['Đẻ nhiều con', 'Siêu nạc', 'Dài đòn'],
+        cons: ['Dễ stress', 'Đòi hỏi kỹ thuật cao'],
+        facility: 'Chuồng kín hiện đại, mát mẻ.',
+        stats: { hot: 3, cold: 9, growth: 8, easy: 4, cheap: 3, scales: ['vua', 'lon'], goals: ['heo_nai', 'heo_thit'] }
+      },
+      {
+        id: 'yorkshire',
+        name: 'Heo Yorkshire',
+        image: 'https://images.unsplash.com/photo-1570145820259-b5b80c5c8bd6?q=80&w=400&h=300&auto=format&fit=crop',
+        desc: 'Giống ngoại phổ biến nhất, đa dụng.',
+        pros: ['Đa dụng (Thịt/Nái)', 'Khả năng nạc tốt', 'Quy mô lớn'],
+        cons: ['Cần làm mát', 'Chi phí giống cao'],
+        facility: 'Chuồng bán kín, quạt thông gió.',
+        stats: { hot: 5, cold: 7, growth: 9, easy: 6, cheap: 5, scales: ['vua', 'lon'], goals: ['heo_thit', 'heo_nai'] }
+      },
+      {
+        id: 'heo_lai',
+        name: 'Heo Lai (Siêu Nạc)',
+        image: 'https://images.unsplash.com/photo-1544225071-cc442825a5b6?q=80&w=400&h=300&auto=format&fit=crop',
+        desc: 'Sự kết hợp hoàn hảo giữa nội và ngoại.',
+        pros: ['Dễ nuôi hơn heo ngoại', 'Lớn nhanh hơn heo nội', 'Giá giống vừa túi'],
+        cons: ['Phải chọn đúng nguồn lai', 'Chất lượng không đồng đều'],
+        facility: 'Chuồng hở hoặc bán kín.',
+        stats: { hot: 7, cold: 7, growth: 8, easy: 8, cheap: 7, scales: ['nho', 'vua', 'lon'], goals: ['heo_thit', 'heo_nai', 'heo_giong'] }
+      }
+    ];
+
+    // Form logic
+    const form = document.getElementById('consultancyForm');
+    const resultSection = document.getElementById('resultSection');
+    const breedResults = document.getElementById('breedResults');
+    const summaryText = document.getElementById('summaryText');
+    const btnStart = document.getElementById('btnStart');
+
+    btnStart.addEventListener('click', () => {
+      form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      // Collect data
+      const data = {
+        khuVuc: document.getElementById('khuVuc').value,
+        nhietDo: parseInt(document.getElementById('nhietDo').value) || 30,
+        dichBenh: document.getElementById('dichBenh').value,
+        von: document.getElementById('vonDauTu').value,
+        kinhNghiem: document.getElementById('kinhNghiem').value,
+        quyMo: parseInt(document.getElementById('quyMo').value) || 10,
+        chamSoc: document.getElementById('thoiGianChamSoc').value,
+        mucDich: document.querySelector('input[name="mucDich"]:checked').value,
+        chuong: document.getElementById('chuongTrai').value,
+        lamMat: document.getElementById('lamMat').value,
+        thucAn: document.getElementById('thucAn').value,
+        nuoc: document.getElementById('nuoc').value,
+        dauRa: document.getElementById('dauRa').value,
+        thoiGianXuat: document.getElementById('thoiGianXuatBan').value
+      };
+
+      // Score logic
+      const calculatedBreeds = breeds.map(breed => {
+        let score = 50; // base score
+
+        // Purpose match
+        if (breed.stats.goals.includes(data.mucDich)) score += 25;
+
+        // Experience & Difficulty
+        if (data.kinhNghiem === 'moi' && breed.stats.easy >= 7) score += 15;
+        if (data.kinhNghiem === 'tren3' && breed.stats.easy < 7) score += 5;
+
+        // Temperature & Cooling
+        if (data.nhietDo > 32 && data.lamMat === 'khong') {
+          score += (breed.stats.hot - 5) * 4;
+        } else if (data.nhietDo < 20) {
+          score += (breed.stats.cold - 5) * 4;
+        }
+
+        // Capital
+        if (data.von === 'thap') {
+          score += (breed.stats.cheap - 5) * 5;
+        } else if (data.von === 'cao') {
+          score += (10 - breed.stats.cheap) * 3;
+        }
+
+        // Growth speed
+        if (data.thoiGianXuat === 'nhanh') {
+          score += (breed.stats.growth - 5) * 5;
+        }
+
+        // Normalize
+        let finalPercent = Math.min(98, Math.max(45, score));
+        return { ...breed, match: finalPercent };
+      });
+
+      // Sort & Display
+      const top3 = calculatedBreeds.sort((a, b) => b.match - a.match).slice(0, 3);
+      renderResults(top3, data);
+    });
+
+    function renderResults(top3, input) {
+      breedResults.innerHTML = '';
+      top3.forEach(breed => {
+        const card = `
+          <div class="breed-card glass-card rounded-[2rem] overflow-hidden shadow-lg border border-slate-100 flex flex-col">
+            <div class="h-48 relative">
+              <img src="${breed.image}" alt="${breed.name}" class="w-full h-full object-cover">
+              <div class="absolute top-4 right-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-xs font-bold shadow-sm">
+                Độ phù hợp: <span class="text-emerald-600 text-sm">${breed.match}%</span>
+              </div>
+            </div>
+            <div class="p-6 flex-1 flex flex-col">
+              <h3 class="text-xl font-bold text-slate-800 mb-2">${breed.name}</h3>
+              <p class="text-slate-500 text-sm mb-4 leading-relaxed">${breed.desc}</p>
+              
+              <div class="space-y-4 mb-6">
+                <div>
+                  <div class="text-[10px] font-bold text-emerald-600 uppercase mb-1 flex items-center gap-1">
+                    <i data-lucide="check-circle" class="w-3 h-3"></i> Ưu điểm
+                  </div>
+                  <ul class="text-xs text-slate-600 space-y-1">
+                    ${breed.pros.map(p => `<li>• ${p}</li>`).join('')}
+                  </ul>
+                </div>
+                <div>
+                  <div class="text-[10px] font-bold text-rose-500 uppercase mb-1 flex items-center gap-1">
+                    <i data-lucide="alert-triangle" class="w-3 h-3"></i> Lưu ý
+                  </div>
+                  <ul class="text-xs text-slate-600 space-y-1">
+                    ${breed.cons.map(c => `<li>• ${c}</li>`).join('')}
+                  </ul>
+                </div>
+              </div>
+
+              <div class="mt-auto pt-4 border-t border-slate-50 flex items-start gap-2">
+                <i data-lucide="home" class="w-4 h-4 text-slate-400 mt-0.5"></i>
+                <p class="text-[10px] text-slate-400 italic leading-snug">Gợi ý: ${breed.facility}</p>
+              </div>
+            </div>
+          </div>
+        `;
+        breedResults.innerHTML += card;
+      });
+
+      // Advisory text
+      let advice = "";
+      if (input.kinhNghiem === 'moi' || input.von === 'thap') {
+        advice = `Chào bà con, với vốn ${input.von === 'thap' ? 'hơi hạn chế' : 'ở mức vừa'} và chưa có nhiều kinh nghiệm, bà con <b>không nên nuôi heo ngoại thuần ngay</b>. Tốt nhất là chọn giống <b>${top3[0].name}</b> hoặc <b>Heo lai</b>. Những giống này "dai sức", ít bệnh, giúp mình vừa nuôi vừa học việc cho chắc chắn. Đừng quên giữ chuồng khô ráo và tiêm phòng đúng lịch nhé!`;
+      } else {
+        advice = `Với điều kiện chuồng trại bài bản và vốn khá như của gia đình, giống <b>${top3[0].name}</b> sẽ phát huy tối đa hiệu quả. Heo này lớn nhanh, nạc nhiều, thương lái rất chuộng. Bà con chỉ cần chú ý khâu làm mát và thức ăn đầy đủ chất dinh dưỡng là sẽ thắng lợi lớn. Chúc bà con chăn nuôi thành công!`;
+      }
+      summaryText.innerHTML = advice;
+
+      resultSection.classList.remove('hidden');
+      lucide.createIcons();
+      resultSection.scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
